@@ -24,6 +24,30 @@
           "value": "该猜想若成立，满足规范变换约束的不变量分子空间便有一组基，其中每个基元素都能写成正整数系数的单项式之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Proper types start at order six. The quadratic indices are strictly below the order. The even-order weights are total degree and index weight, and the odd-order weights also split the degree by parity.",
+        "correspondence": {
+          "conclusion": "For each proper type, a basis over the rational function field exists, and each basis vector is the image of a joint integer polynomial whose support coefficients are strictly positive.",
+          "correspondence": "The Lean definitions encode the field, degree and gauge weights, ordered substitution, and kernel restriction. Nested polynomial coefficients extract the coefficients of both sets of variables.",
+          "definitions": "Use the three-term recurrence from §10, the parity-dependent gauge space from §2, and the homogenized map and its restricted kernel from §5.",
+          "hypotheses": "The type is an ordered triple of positive, pairwise distinct integers with aggregate greatest common divisor one. The three formal recurrence coefficients are algebraically independent.",
+          "reviewer": "site-review-IBqx4O6ZCBVijN2qnF0FhmU33INsPw44j8_HhxPfKnw",
+          "scope": "The target covers the full positive basis assertion in 4(b) for every proper type. The dimension assertion in Conjecture 3, reversal in 4(a), and the p. 25 strengthened basis condition are separate conclusions.",
+          "source_statement": "Conjecture 4(b) of arXiv:2602.24239v2, §10, p. 24, asks for a basis of the restricted kernel consisting of positive-coefficient polynomials over the joint integer polynomial ring."
+        },
+        "dependencies": "The Lean target uses Mathlib multivariate polynomials, fraction fields, submodules, linear maps and bases. The paper coordinates are §2 p. 5, §5 pp. 10–11 and §10 pp. 23–25.",
+        "domains": "Types use natural-number entries with strict positivity. Polynomial variables are indexed by the finite seed window, the parameters remain formal, and the basis belongs to the restricted kernel over the rational function field.",
+        "evidence": {
+          "audit_sha256": "cfc8930e0dfb69edd8d0b5294efff2aab43b01182fe8bab12d34665c25212d0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1845af19e2f2d4dbc27248c72c71053af95a98d4b5503251078de43d76fefed"
+        },
+        "nonvacuity": "The proper types (1, 2, 3) and (1, 2, 4) cover the two parity branches. The product of the seed variables gives the trivial invariant and a nonzero element of each restricted kernel.",
+        "preparer": "site-publication-7eb3b32470ab4f086bc2bd2dcf76a28033344d21",
+        "reviewer": "site-review-IBqx4O6ZCBVijN2qnF0FhmU33INsPw44j8_HhxPfKnw",
+        "source_sha256": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5",
+        "target_digest": "51523177371efd62ba8dc6966bfaf1fd8d264728078e25bfaf4e8eac985440b8"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "7eb3b32470ab4f086bc2bd2dcf76a28033344d21",
         "sha256": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51523177371efd62ba8dc6966bfaf1fd8d264728078e25bfaf4e8eac985440b8"
     }
   }
