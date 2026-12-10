@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least order of a proper type is six. The kernel construction consequently uses valid seed indices and a nonnegative exponent n minus two.",
+      "clause": "proper-type",
+      "conclusion": "For each such triple the same gauge construction yields the type-specific kernel for which a positive basis is asserted in lines 97–104.",
+      "definitions": "The order is the sum of the three entries. Primitive means aggregate gcd one and proper additionally means the entries are pairwise distinct.",
+      "dependencies": "The declaration wishpool_target_prop uses proper as the antecedent and uses order to set the number of polynomial variables.",
+      "hypotheses": "All three entries are positive, all three inequalities are present, and the nested natural-number gcd computes the aggregate gcd.",
+      "nonvacuity": "The triples (1, 2, 3) and (1, 2, 4) are proper and give examples of even and odd orders, respectively.",
+      "quantifiers": "The outer quantifier ranges over all ordered triples of natural numbers and the obligation applies to each triple satisfying properness.",
+      "scope_and_credit": "Beluhov §10 pp. 23–24 supplies the type domain. Conjecture 4(b) uses the same proper-type setting introduced for Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fraction fields of the integer and rational parameter polynomial rings identify by clearing rational coefficient denominators.",
+      "clause": "coefficient-field",
+      "conclusion": "The seed polynomial ring, monomial span, map, kernel and basis use this field as their common scalar domain.",
+      "definitions": "The fraction field of the rational polynomial ring on Fin 3 realizes the field of rational functions in the paper’s three recurrence coefficients.",
+      "dependencies": "MvPolynomial.X gives the formal parameter generators and algebraMap sends them to FractionRing Parameters.",
+      "hypotheses": "The parameters are algebraically independent and the three indices are identified with alpha one, alpha two and alpha three in cyclic order.",
+      "nonvacuity": "The formal coordinate polynomials themselves are present in the field and the integral coefficient map in the target is injective.",
+      "quantifiers": "The same field in three freely varying formal parameters is used for each type, and the seed variables run over its order-sized window.",
+      "scope_and_credit": "The coefficient field follows Beluhov §2 p. 5 and the three-coefficient specialization in §10 p. 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The out-of-range branch of the Lean variable definition is unreachable at the six specified occurrences under the positivity hypotheses.",
+      "clause": "recurrence-quadratic",
+      "conclusion": "The polynomial is the numerator of the next seed term after application of the recurrence at the initial index.",
+      "definitions": "The formula uses the three pairs of seed positions (n1, n2+n3), (n2, n3+n1) and (n3, n1+n2), with the corresponding parameter on each pair.",
+      "dependencies": "The indexed variable and parameter definitions supply the six factors and the three coefficients in quadratic.",
+      "hypotheses": "The three positive type entries have sum n, so each entry and each sum of two entries is strictly below n.",
+      "nonvacuity": "Every summand has degree two in the seed variables. If seed monomials coincide, their independent formal coefficient contributions add in the polynomial ring.",
+      "quantifiers": "For each proper type the recurrence quadratic is formed in the full seed polynomial ring with its three formal coefficients.",
+      "scope_and_credit": "The three summands are the order-n Gale–Robinson recurrence in Beluhov §10 p. 23 at the initial index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For odd n the odd-index count is both floor(n/2) and (n−1)/2, and the two parity counts sum to n. For even n the extra implication is automatic.",
+      "clause": "parity-gauge-span",
+      "conclusion": "The unit-coefficient monomials satisfying these constraints span exactly the paper’s gauge-constrained source subspace.",
+      "definitions": "The total degree is n and the index weight is n(n−1)/2. For odd order the even and odd index weights are the counts of those positions.",
+      "dependencies": "The basis of E in §2 and the weight identities for every integer gauge vector in §5 give these equivalent conditions by linearity.",
+      "hypotheses": "The exponents are nonnegative integers. Fin (n + 1) covers every exponent because their total degree is n.",
+      "nonvacuity": "The all-ones exponent vector has total degree n, the sum of the seed indices as its index weight, and the required counts in the odd case.",
+      "quantifiers": "For a fixed order the span ranges over all exponent vectors satisfying the weight identities on an integer basis of the gauge space.",
+      "scope_and_credit": "Conjecture 4(b) uses the parity-only gauge space specified just before Conjecture 3 in §10 p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every seed position except the last maps to x0 times the next variable. The last position maps to the recurrence quadratic.",
+      "clause": "homogenized-map-restricted-kernel",
+      "conclusion": "The intersection in omega identifies the kernel of the restriction to the gauge subspace, with the same ambient polynomial representatives.",
+      "definitions": "The operator subtracts evaluation at (x0*x1, …, x0*x(n−1), Q) from multiplication by x0^(n−2) Q. The subtype is the intersection of its kernel with the gauge span.",
+      "dependencies": "The construction uses aeval for substitution as a linear map, a multiplication linear map, and LinearMap.ker intersected with upsilon.",
+      "hypotheses": "The paper starts with homogeneous polynomials of degree n. The span used to restrict the Lean operator consists of such polynomials.",
+      "nonvacuity": "The product of all seed variables belongs to the span and both terms of the operator agree on it, giving the paper’s trivial invariant.",
+      "quantifiers": "For every proper type the operator is evaluated on each polynomial in the gauge span, and kernel membership means its image is zero.",
+      "scope_and_credit": "The map and kernel come from Beluhov §5 pp. 10–11 with the Gale–Robinson recurrence quadratic from §10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The basis size is existential and therefore equals the actual dimension. The dimension formula in Conjecture 3 is a separate assertion.",
+      "clause": "basis-existence",
+      "conclusion": "The target states the positive basis existence direction for all proper types as the proposition wishpool_target_prop.",
+      "definitions": "Module.Basis supplies both linear independence and spanning in the subtype omega, with basis values coerced to ambient polynomials to state integrality.",
+      "dependencies": "Finite-dimensionality follows from the finite monomial span. The theorem obligation is the basis structure with the positivity witnesses.",
+      "hypotheses": "The coefficient field and restricted kernel are the preceding definitions. A finite exponent set gives a finite-dimensional span and hence a finite-dimensional kernel.",
+      "nonvacuity": "The seed product is a nonzero element of the kernel, so an empty basis cannot establish the assertion for a proper type.",
+      "quantifiers": "For each proper type there is a natural number m and an entire K-basis indexed by Fin m. The coefficient condition applies to every member of that basis.",
+      "scope_and_credit": "The phrase “In the setting of Conjecture 3” supplies the common type and kernel. Page 25 states the strengthening for the positive basis separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients outside the support are allowed. The linear independence of a basis forces its actual vectors to be nonzero.",
+      "clause": "positive-joint-integer-coefficients",
+      "conclusion": "Each witness maps to its basis vector and all its support coefficients are strictly positive integers after full expansion.",
+      "definitions": "The nested multivariate polynomial rings represent the joint integer polynomial ring, and successive coefficient extraction gives the joint coefficient for each monomial.",
+      "dependencies": "The coefficient map first casts integers to rationals and then uses the inclusion of the parameter polynomial ring in its fraction field.",
+      "hypotheses": "The coefficient map embeds the nested integer polynomial ring in the seed polynomial ring over the rational parameter fraction field.",
+      "nonvacuity": "A polynomial can contain any positive integer coefficient, and the seed product has a single such coefficient equal to one.",
+      "quantifiers": "For each basis index there is an integral polynomial, and for each pair of seed and parameter exponent vectors its nonzero coefficient is positive.",
+      "scope_and_credit": "Beluhov Conjecture 4(b), p. 24, asks for positivity viewed over the joint integer ring. Page 25 reports coefficients one and two in the tested range and separately proposes unit-coefficient symmetrization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1845af19e2f2d4dbc27248c72c71053af95a98d4b5503251078de43d76fefed",
+  "repository": "lean4human/L4H-20261210-061753-1B47-beluhov-2026-conjecture-4b-positive-kernel-basis",
+  "reviewer_operation": "site-review-IBqx4O6ZCBVijN2qnF0FhmU33INsPw44j8_HhxPfKnw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the proper-type quantifier, field of formal recurrence parameters, recurrence quadratic, parity gauge weights, homogenized operator and restricted kernel, existence of a whole basis, and joint integral coefficient positivity. The two weights for even order and the three gauge basis weights for odd order are accounted for explicitly. The basis uses the dimension of the actual kernel. Conjecture 3 and 4(a) and the strengthening on p. 25 supply distinct statements. Beluhov’s reported low-order computations and the cited positivity of master-sequence numerators give context for the general conjecture.",
+  "source_digest": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5",
+  "target_id": "proposition"
+}

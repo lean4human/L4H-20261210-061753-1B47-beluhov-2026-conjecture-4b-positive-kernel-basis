@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type, so that the three entries are pairwise distinct positive integers with $\\gcd(n_1,n_2,n_3)=1$. Put $n=n_1+n_2+n_3$",
+      "id": "proper-type",
+      "lean_fragment": "structure BeluhovPositiveKernel.GRType where\n  n₁ : ℕ\n  n₂ : ℕ\n  n₃ : ℕ\n\ndef BeluhovPositiveKernel.order (t : BeluhovPositiveKernel.GRType) : ℕ :=\n  t.n₁ + t.n₂ + t.n₃\n\ndef BeluhovPositiveKernel.proper (t : BeluhovPositiveKernel.GRType) : Prop :=\n  0 < t.n₁ ∧ 0 < t.n₂ ∧ 0 < t.n₃ ∧\n  Nat.gcd t.n₁ (Nat.gcd t.n₂ t.n₃) = 1 ∧\n  t.n₁ ≠ t.n₂ ∧ t.n₁ ≠ t.n₃ ∧ t.n₂ ≠ t.n₃",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ be the rational function field in the three independent indeterminates $\\alpha_1,\\alpha_2,\\alpha_3$",
+      "id": "coefficient-field",
+      "lean_fragment": "abbrev BeluhovPositiveKernel.Parameters := MvPolynomial (Fin 3) ℚ\nabbrev BeluhovPositiveKernel.K := FractionRing BeluhovPositiveKernel.Parameters\n\nnoncomputable def BeluhovPositiveKernel.parameter (j : Fin 3) : BeluhovPositiveKernel.K :=\n  algebraMap BeluhovPositiveKernel.Parameters BeluhovPositiveKernel.K (X j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$",
+      "id": "recurrence-quadratic",
+      "lean_fragment": "noncomputable def BeluhovPositiveKernel.x (n i : ℕ) :\n    MvPolynomial (Fin n) BeluhovPositiveKernel.K :=\n  if h : i < n then X ⟨i, h⟩ else 0\n\nnoncomputable def BeluhovPositiveKernel.quadratic (t : BeluhovPositiveKernel.GRType) :\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K :=\n  let n := BeluhovPositiveKernel.order t\n  let x := BeluhovPositiveKernel.x n\n  C (BeluhovPositiveKernel.parameter 0) * x t.n₁ * x (t.n₂ + t.n₃) +\n  C (BeluhovPositiveKernel.parameter 1) * x t.n₂ * x (t.n₃ + t.n₁) +\n  C (BeluhovPositiveKernel.parameter 2) * x t.n₃ * x (t.n₁ + t.n₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Upsilon^{\\boxtimes}$ be the $K$-span of the monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nIf $n$ is odd, also require\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ even}}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ odd}}}d_i=\\frac{n-1}{2}.\n$$\nThese are the monomial constraints from the parity-dependent gauge space $E$. Define the linear map on $\\Upsilon^{\\boxtimes}$ by",
+      "id": "parity-gauge-span",
+      "lean_fragment": "abbrev BeluhovPositiveKernel.Exp (n : ℕ) := Fin n → Fin (n + 1)\n\n/-- Total degree, index weight and the two parity weights for odd order. -/\ndef BeluhovPositiveKernel.admissible {n : ℕ} (d : BeluhovPositiveKernel.Exp n) : Prop :=\n  (∑ i : Fin n, (d i).val) = n ∧\n  (∑ i : Fin n, i.val * (d i).val) = n * (n - 1) / 2 ∧\n  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)\n\nnoncomputable def BeluhovPositiveKernel.upsilon (n : ℕ) :\n    Submodule BeluhovPositiveKernel.K (MvPolynomial (Fin n) BeluhovPositiveKernel.K) :=\n  Submodule.span BeluhovPositiveKernel.K\n    (Set.range fun d : {d : BeluhovPositiveKernel.Exp n // BeluhovPositiveKernel.admissible d} =>\n      monomial (Finsupp.equivFunOnFinite.symm (fun i => (d.val i).val)) (1 : BeluhovPositiveKernel.K))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These are the monomial constraints from the parity-dependent gauge space $E$. Define the linear map on $\\Upsilon^{\\boxtimes}$ by\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\,\\Phi(x_0,\\ldots,x_{n-1})\n-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n\\qquad \\Omega_t^{\\boxtimes}=\\ker\\phi_t.\n$$",
+      "id": "homogenized-map-restricted-kernel",
+      "lean_fragment": "noncomputable def BeluhovPositiveKernel.substitution (t : BeluhovPositiveKernel.GRType)\n    (i : Fin (BeluhovPositiveKernel.order t)) :\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K :=\n  if h : i.val + 1 < BeluhovPositiveKernel.order t then\n    BeluhovPositiveKernel.x (BeluhovPositiveKernel.order t) 0 * X ⟨i.val + 1, h⟩\n  else BeluhovPositiveKernel.quadratic t\n\nnoncomputable def BeluhovPositiveKernel.phi (t : BeluhovPositiveKernel.GRType) :\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K\n      →ₗ[BeluhovPositiveKernel.K]\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K :=\n  LinearMap.mulLeft BeluhovPositiveKernel.K\n      (BeluhovPositiveKernel.x (BeluhovPositiveKernel.order t) 0 ^\n        (BeluhovPositiveKernel.order t - 2) * BeluhovPositiveKernel.quadratic t) -\n    (aeval (BeluhovPositiveKernel.substitution t)).toLinearMap\n\n/-- The kernel of the homogenized map on the gauge-constrained subspace. -/\nnoncomputable def BeluhovPositiveKernel.omega (t : BeluhovPositiveKernel.GRType) :\n    Submodule BeluhovPositiveKernel.K\n      (MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K) :=\n  BeluhovPositiveKernel.upsilon (BeluhovPositiveKernel.order t) ⊓\n    LinearMap.ker (BeluhovPositiveKernel.phi t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every proper type $t$, does $\\Omega_t^{\\boxtimes}$ have a $K$-basis whose elements lie in $\\mathbb{Z}[\\alpha_1,\\alpha_2,\\alpha_3,x_0,\\ldots,x_{n-1}]$ and have strictly positive coefficients on all monomials that occur, after expansion in both sets of indeterminates?",
+      "id": "basis-existence",
+      "lean_fragment": "/-- Beluhov, arXiv:2602.24239v2, Conjecture 4(b), p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : BeluhovPositiveKernel.GRType, BeluhovPositiveKernel.proper t →\n    ∃ m : ℕ,\n      ∃ b : Module.Basis (Fin m) BeluhovPositiveKernel.K (BeluhovPositiveKernel.omega t),\n        ∀ i : Fin m,\n          ∃ P : BeluhovPositiveKernel.IntegralPolynomial (BeluhovPositiveKernel.order t),\n            BeluhovPositiveKernel.positive P ∧\n              BeluhovPositiveKernel.embed P =\n                (b i : MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose elements lie in $\\mathbb{Z}[\\alpha_1,\\alpha_2,\\alpha_3,x_0,\\ldots,x_{n-1}]$ and have strictly positive coefficients on all monomials that occur, after expansion in both sets of indeterminates?",
+      "id": "positive-joint-integer-coefficients",
+      "lean_fragment": "abbrev BeluhovPositiveKernel.IntegralPolynomial (n : ℕ) :=\n  MvPolynomial (Fin n) (MvPolynomial (Fin 3) ℤ)\n\n/-- The coefficient inclusion from the joint integer polynomial ring to K[x]. -/\nnoncomputable def BeluhovPositiveKernel.embed {n : ℕ} :\n    BeluhovPositiveKernel.IntegralPolynomial n →+*\n      MvPolynomial (Fin n) BeluhovPositiveKernel.K :=\n  MvPolynomial.map ((algebraMap BeluhovPositiveKernel.Parameters BeluhovPositiveKernel.K).comp\n    (MvPolynomial.map (Int.castRingHom ℚ)))\n\n/-- Positivity of every coefficient on the support in the two sets of variables. -/\ndef BeluhovPositiveKernel.positive {n : ℕ} (P : BeluhovPositiveKernel.IntegralPolynomial n) :\n    Prop :=\n  ∀ (dx : Fin n →₀ ℕ) (dα : Fin 3 →₀ ℕ),\n    let c := MvPolynomial.coeff dα (MvPolynomial.coeff dx P)\n    c ≠ 0 → 0 < c\n\n/-- Beluhov, arXiv:2602.24239v2, Conjecture 4(b), p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : BeluhovPositiveKernel.GRType, BeluhovPositiveKernel.proper t →\n    ∃ m : ℕ,\n      ∃ b : Module.Basis (Fin m) BeluhovPositiveKernel.K (BeluhovPositiveKernel.omega t),\n        ∀ i : Fin m,\n          ∃ P : BeluhovPositiveKernel.IntegralPolynomial (BeluhovPositiveKernel.order t),\n            BeluhovPositiveKernel.positive P ∧\n              BeluhovPositiveKernel.embed P =\n                (b i : MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7eb3b32470ab4f086bc2bd2dcf76a28033344d21",
+  "reading": {
+    "en": {
+      "contribution": "Prove or refute the existence of a positive-coefficient joint integer polynomial basis over the rational function field for the restricted kernel of every proper Gale–Robinson type.",
+      "credit": "Nikolai Beluhov formulates Conjecture 4(b) in Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, p. 24. On p. 25 Beluhov reports low-order bases and cites Gabriel Carroll and David Speyer for positivity of master-sequence numerators.",
+      "motivation": "The paper studies rational invariants with the product of the seed variables as denominator. A positive integral basis of their gauge-constrained numerator space would give structured generators over the field of formal recurrence coefficients.",
+      "statement": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type, so that the three entries are pairwise distinct positive integers with $\\gcd(n_1,n_2,n_3)=1$. Put $n=n_1+n_2+n_3$ and let $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ be the rational function field in the three independent indeterminates $\\alpha_1,\\alpha_2,\\alpha_3$. In $K[x_0,\\ldots,x_{n-1}]$, set\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\nLet $\\Upsilon^{\\boxtimes}$ be the $K$-span of the monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nIf $n$ is odd, also require\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ even}}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ odd}}}d_i=\\frac{n-1}{2}.\n$$\nThese are the monomial constraints from the parity-dependent gauge space $E$. Define the linear map on $\\Upsilon^{\\boxtimes}$ by\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\,\\Phi(x_0,\\ldots,x_{n-1})\n-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n\\qquad \\Omega_t^{\\boxtimes}=\\ker\\phi_t.\n$$\nFor every proper type $t$, does $\\Omega_t^{\\boxtimes}$ have a $K$-basis whose elements lie in $\\mathbb{Z}[\\alpha_1,\\alpha_2,\\alpha_3,x_0,\\ldots,x_{n-1}]$ and have strictly positive coefficients on all monomials that occur, after expansion in both sets of indeterminates?",
+      "title": "Beluhov’s Conjecture 4(b) on positive-coefficient bases of Gale–Robinson invariant kernels"
+    },
+    "zh": {
+      "contribution": "证明或否证如下全称命题。对每种适当 Gale–Robinson 类型，其受限核在有理函数域上都有一组基，基元素是联合整系数多项式，且每个出现项的系数都严格为正。",
+      "credit": "Nikolai Beluhov 在 arXiv:2602.24239v2 第 24 页提出猜想 4(b)，在第 25 页报告低阶基，并引用 Gabriel Carroll 与 David Speyer 关于主序列分子正系数的结果。",
+      "motivation": "论文研究以种子变量之积为分母的有理不变量。若满足规范变换约束的分子空间存在正整数系数基，就能给出一组结构明确的生成元。",
+      "statement": "设 $t=(n_1,n_2,n_3)$ 为适当的 Gale–Robinson 类型，即三项均为正整数、两两不同，且 $\\gcd(n_1,n_2,n_3)=1$。令 $n=n_1+n_2+n_3$，取三个代数独立的未定元 $\\alpha_1,\\alpha_2,\\alpha_3$，并令 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$。在 $K[x_0,\\ldots,x_{n-1}]$ 中令\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n令 $\\Upsilon^{\\boxtimes}$ 为下列单项式 $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ 在 $K$ 上张成的子空间，其中指数为非负整数且满足\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\n当 $n$ 为奇数时，还要求\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ 为偶数}}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ 为奇数}}}d_i=\\frac{n-1}{2}.\n$$\n这些单项式条件来自仅依赖于阶数奇偶性的规范变换空间 $E$。在 $\\Upsilon^{\\boxtimes}$ 上定义线性映射\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\,\\Phi(x_0,\\ldots,x_{n-1})\n-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n\\qquad \\Omega_t^{\\boxtimes}=\\ker\\phi_t.\n$$\n对每个适当类型 $t$，$\\Omega_t^{\\boxtimes}$ 是否都有一组 $K$-基，其基元素都属于 $\\mathbb{Z}[\\alpha_1,\\alpha_2,\\alpha_3,x_0,\\ldots,x_{n-1}]$，并且对两组未定元完全展开后，每个出现的单项式的系数都严格为正？",
+      "title": "Beluhov 关于 Gale–Robinson 不变量核正系数基的猜想 4(b)"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061753-1B47-beluhov-2026-conjecture-4b-positive-kernel-basis",
+  "review_scope": {
+    "boundary_cases": "Proper types start at order six. The quadratic indices are strictly below the order. The even-order weights are total degree and index weight, and the odd-order weights also split the degree by parity.",
+    "correspondence": {
+      "conclusion": "For each proper type, a basis over the rational function field exists, and each basis vector is the image of a joint integer polynomial whose support coefficients are strictly positive.",
+      "correspondence": "The Lean definitions encode the field, degree and gauge weights, ordered substitution, and kernel restriction. Nested polynomial coefficients extract the coefficients of both sets of variables.",
+      "definitions": "Use the three-term recurrence from §10, the parity-dependent gauge space from §2, and the homogenized map and its restricted kernel from §5.",
+      "hypotheses": "The type is an ordered triple of positive, pairwise distinct integers with aggregate greatest common divisor one. The three formal recurrence coefficients are algebraically independent.",
+      "reviewer": "site-review-IBqx4O6ZCBVijN2qnF0FhmU33INsPw44j8_HhxPfKnw",
+      "scope": "The target covers the full positive basis assertion in 4(b) for every proper type. The dimension assertion in Conjecture 3, reversal in 4(a), and the p. 25 strengthened basis condition are separate conclusions.",
+      "source_statement": "Conjecture 4(b) of arXiv:2602.24239v2, §10, p. 24, asks for a basis of the restricted kernel consisting of positive-coefficient polynomials over the joint integer polynomial ring."
+    },
+    "dependencies": "The Lean target uses Mathlib multivariate polynomials, fraction fields, submodules, linear maps and bases. The paper coordinates are §2 p. 5, §5 pp. 10–11 and §10 pp. 23–25.",
+    "domains": "Types use natural-number entries with strict positivity. Polynomial variables are indexed by the finite seed window, the parameters remain formal, and the basis belongs to the restricted kernel over the rational function field.",
+    "nonvacuity": "The proper types (1, 2, 3) and (1, 2, 4) cover the two parity branches. The product of the seed variables gives the trivial invariant and a nonzero element of each restricted kernel.",
+    "preparer": "site-publication-7eb3b32470ab4f086bc2bd2dcf76a28033344d21",
+    "reviewer": "site-review-IBqx4O6ZCBVijN2qnF0FhmU33INsPw44j8_HhxPfKnw",
+    "source_sha256": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5",
+    "target_digest": "51523177371efd62ba8dc6966bfaf1fd8d264728078e25bfaf4e8eac985440b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "arXiv:2602.24239v2, §10, Conjecture 4(b), printed and PDF p. 24.",
+    "path": "README.md",
+    "prior_credit": "Beluhov reports bases with coefficients in $\\{1,2\\}$ for all proper types of orders $3\\le n\\le 9$ on p. 25. The same page cites Carroll and Speyer (reference [3]) for positivity of the numerators of Gale–Robinson master sequence terms, a motivation for the conjecture.",
+    "revision": "7eb3b32470ab4f086bc2bd2dcf76a28033344d21",
+    "sha256": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5"
+  },
+  "source_digest": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5",
+  "sources": {
+    "README.md": {
+      "sha256": "059ad6acc3c33ed31c9166e397bee79de311fcefc3e6bab5eadcea9791b90dc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.CommRing\nimport Mathlib.RingTheory.Localization.FractionRing\nimport Mathlib.LinearAlgebra.Basis.Basic\n\nopen MvPolynomial\nopen scoped BigOperators\n\nabbrev BeluhovPositiveKernel.Parameters := MvPolynomial (Fin 3) ℚ\nabbrev BeluhovPositiveKernel.K := FractionRing BeluhovPositiveKernel.Parameters\n\nnoncomputable def BeluhovPositiveKernel.parameter (j : Fin 3) : BeluhovPositiveKernel.K :=\n  algebraMap BeluhovPositiveKernel.Parameters BeluhovPositiveKernel.K (X j)\n\nstructure BeluhovPositiveKernel.GRType where\n  n₁ : ℕ\n  n₂ : ℕ\n  n₃ : ℕ\n\ndef BeluhovPositiveKernel.order (t : BeluhovPositiveKernel.GRType) : ℕ :=\n  t.n₁ + t.n₂ + t.n₃\n\ndef BeluhovPositiveKernel.proper (t : BeluhovPositiveKernel.GRType) : Prop :=\n  0 < t.n₁ ∧ 0 < t.n₂ ∧ 0 < t.n₃ ∧\n  Nat.gcd t.n₁ (Nat.gcd t.n₂ t.n₃) = 1 ∧\n  t.n₁ ≠ t.n₂ ∧ t.n₁ ≠ t.n₃ ∧ t.n₂ ≠ t.n₃\n\nabbrev BeluhovPositiveKernel.Exp (n : ℕ) := Fin n → Fin (n + 1)\n\n/-- Total degree, index weight and the two parity weights for odd order. -/\ndef BeluhovPositiveKernel.admissible {n : ℕ} (d : BeluhovPositiveKernel.Exp n) : Prop :=\n  (∑ i : Fin n, (d i).val) = n ∧\n  (∑ i : Fin n, i.val * (d i).val) = n * (n - 1) / 2 ∧\n  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)\n\nnoncomputable def BeluhovPositiveKernel.upsilon (n : ℕ) :\n    Submodule BeluhovPositiveKernel.K (MvPolynomial (Fin n) BeluhovPositiveKernel.K) :=\n  Submodule.span BeluhovPositiveKernel.K\n    (Set.range fun d : {d : BeluhovPositiveKernel.Exp n // BeluhovPositiveKernel.admissible d} =>\n      monomial (Finsupp.equivFunOnFinite.symm (fun i => (d.val i).val)) (1 : BeluhovPositiveKernel.K))\n\nnoncomputable def BeluhovPositiveKernel.x (n i : ℕ) :\n    MvPolynomial (Fin n) BeluhovPositiveKernel.K :=\n  if h : i < n then X ⟨i, h⟩ else 0\n\nnoncomputable def BeluhovPositiveKernel.quadratic (t : BeluhovPositiveKernel.GRType) :\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K :=\n  let n := BeluhovPositiveKernel.order t\n  let x := BeluhovPositiveKernel.x n\n  C (BeluhovPositiveKernel.parameter 0) * x t.n₁ * x (t.n₂ + t.n₃) +\n  C (BeluhovPositiveKernel.parameter 1) * x t.n₂ * x (t.n₃ + t.n₁) +\n  C (BeluhovPositiveKernel.parameter 2) * x t.n₃ * x (t.n₁ + t.n₂)\n\nnoncomputable def BeluhovPositiveKernel.substitution (t : BeluhovPositiveKernel.GRType)\n    (i : Fin (BeluhovPositiveKernel.order t)) :\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K :=\n  if h : i.val + 1 < BeluhovPositiveKernel.order t then\n    BeluhovPositiveKernel.x (BeluhovPositiveKernel.order t) 0 * X ⟨i.val + 1, h⟩\n  else BeluhovPositiveKernel.quadratic t\n\nnoncomputable def BeluhovPositiveKernel.phi (t : BeluhovPositiveKernel.GRType) :\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K\n      →ₗ[BeluhovPositiveKernel.K]\n    MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K :=\n  LinearMap.mulLeft BeluhovPositiveKernel.K\n      (BeluhovPositiveKernel.x (BeluhovPositiveKernel.order t) 0 ^\n        (BeluhovPositiveKernel.order t - 2) * BeluhovPositiveKernel.quadratic t) -\n    (aeval (BeluhovPositiveKernel.substitution t)).toLinearMap\n\n/-- The kernel of the homogenized map on the gauge-constrained subspace. -/\nnoncomputable def BeluhovPositiveKernel.omega (t : BeluhovPositiveKernel.GRType) :\n    Submodule BeluhovPositiveKernel.K\n      (MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K) :=\n  BeluhovPositiveKernel.upsilon (BeluhovPositiveKernel.order t) ⊓\n    LinearMap.ker (BeluhovPositiveKernel.phi t)\n\nabbrev BeluhovPositiveKernel.IntegralPolynomial (n : ℕ) :=\n  MvPolynomial (Fin n) (MvPolynomial (Fin 3) ℤ)\n\n/-- The coefficient inclusion from the joint integer polynomial ring to K[x]. -/\nnoncomputable def BeluhovPositiveKernel.embed {n : ℕ} :\n    BeluhovPositiveKernel.IntegralPolynomial n →+*\n      MvPolynomial (Fin n) BeluhovPositiveKernel.K :=\n  MvPolynomial.map ((algebraMap BeluhovPositiveKernel.Parameters BeluhovPositiveKernel.K).comp\n    (MvPolynomial.map (Int.castRingHom ℚ)))\n\n/-- Positivity of every coefficient on the support in the two sets of variables. -/\ndef BeluhovPositiveKernel.positive {n : ℕ} (P : BeluhovPositiveKernel.IntegralPolynomial n) :\n    Prop :=\n  ∀ (dx : Fin n →₀ ℕ) (dα : Fin 3 →₀ ℕ),\n    let c := MvPolynomial.coeff dα (MvPolynomial.coeff dx P)\n    c ≠ 0 → 0 < c\n\n/-- Beluhov, arXiv:2602.24239v2, Conjecture 4(b), p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : BeluhovPositiveKernel.GRType, BeluhovPositiveKernel.proper t →\n    ∃ m : ℕ,\n      ∃ b : Module.Basis (Fin m) BeluhovPositiveKernel.K (BeluhovPositiveKernel.omega t),\n        ∀ i : Fin m,\n          ∃ P : BeluhovPositiveKernel.IntegralPolynomial (BeluhovPositiveKernel.order t),\n            BeluhovPositiveKernel.positive P ∧\n              BeluhovPositiveKernel.embed P =\n                (b i : MvPolynomial (Fin (BeluhovPositiveKernel.order t)) BeluhovPositiveKernel.K)\n",
+    "state": "preparing",
+    "target_digest": "51523177371efd62ba8dc6966bfaf1fd8d264728078e25bfaf4e8eac985440b8"
+  },
+  "target_id": "proposition"
+}
