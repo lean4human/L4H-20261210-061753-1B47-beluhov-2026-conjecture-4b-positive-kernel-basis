@@ -89,7 +89,8 @@ noncomputable def BeluhovPositiveKernel.embed {n : ℕ} :
 def BeluhovPositiveKernel.positive {n : ℕ} (P : BeluhovPositiveKernel.IntegralPolynomial n) :
     Prop :=
   ∀ (dx : Fin n →₀ ℕ) (dα : Fin 3 →₀ ℕ),
-    let c := MvPolynomial.coeff dα (MvPolynomial.coeff dx P)
+    let coeffX := AddMonoidAlgebra.toFinsupp P dx
+    let c : ℤ := AddMonoidAlgebra.toFinsupp coeffX dα
     c ≠ 0 → 0 < c
 
 /-- Beluhov, arXiv:2602.24239v2, Conjecture 4(b), p. 24. -/
