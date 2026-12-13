@@ -24,6 +24,30 @@
           "value": "该猜想若成立，满足规范变换约束的不变量分子空间便有一组基，其中每个基元素都能写成正整数系数的单项式之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Proper triples force n≥6 and keep all recurrence indices in range. Odd n requires both parity sums. Zero coefficients are omitted by the support condition, and the nonzero product monomial rules out an empty basis of the kernel on the stated domain.",
+        "correspondence": {
+          "conclusion": "For every proper t there exists a K-basis of the restricted kernel all of whose elements are embedded integral polynomials with strictly positive coefficients on their joint supports.",
+          "correspondence": "The English and Chinese statements agree on the domain, formulae and goal. The English text, English source and assumptions, and Chinese statement match the admin transcription. Lean matches those statements by the clause-by-clause argument.",
+          "definitions": "The formal fraction field, homogeneous gauge-constrained monomial span, homogenized substitution map, restricted kernel and integral joint-coefficient predicate implement the source constructions.",
+          "hypotheses": "Positive pairwise distinct entries with aggregate gcd one, and formal independent parameters. Parity determines the gauge weight equations. There is no premise asserting a dimension, reversal symmetry or positivity of specialized sequences.",
+          "reviewer": "site-review-6Zr7eyjBJAIlPMlREQYUdcfDQykjQb0lamMwIv2XFmE",
+          "scope": "This is an open conjecture from a research paper in combinatorics and number theory. The p. 25 finite-order examples and Carroll–Speyer credit describe prior work. The dimension claim, symmetry claim and unit-coefficient strengthening each have their own scope.",
+          "source_statement": "Beluhov, arXiv:2602.24239v2, §10, Conjecture 4(b), printed and PDF p. 24. Printed and PDF p. 5, pp. 10–11 and pp. 23–24 supply the field, gauge weights, restricted kernel and Gale–Robinson recurrence."
+        },
+        "dependencies": "Static source review uses Lean leanprover/lean4:v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 as the registered pins. The pinned AddMonoidAlgebra structure exposes coeff : M →₀ R and MvPolynomial abbreviates that structure with exponent finsupps. Finsupp evaluation makes both repaired calls well-typed at the coefficient-access level. Formal elaboration belongs to the repository admission workflow.",
+        "domains": "Ordered proper triples of natural numbers, seed variables indexed by Fin n, parameters indexed by Fin 3, and K=Frac(ℚ[α]). Coefficient inequalities are in ℤ after expansion in both variable sets.",
+        "evidence": {
+          "audit_sha256": "4369fc6de647984239fbeabf466550b06037a53f2a1dc0081712c8ef1c0a7a8a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "c3a635e6091861d9eb961fec808ec1591fbfcd89097df12e8ba28cea0787b770"
+        },
+        "nonvacuity": "The proper triples (1,2,3) and (1,2,4) cover the two parities. The product monomial has the required weights, is nonzero, and both terms of its homogenized map agree. The finite set of admissible exponent tuples gives finite-dimensionality independently of the conjectured dimension.",
+        "preparer": "site-publication-8999368fbbc8ff185bbc0481e426b45d95d8ee87",
+        "reviewer": "site-review-6Zr7eyjBJAIlPMlREQYUdcfDQykjQb0lamMwIv2XFmE",
+        "source_sha256": "394f19df7b183468b243b0571c53bc792bf3ab10e218cbec498a8cf21c931163",
+        "target_digest": "c4a2aad55c63e45416c073aaff28513e4215b356a647423edd540cfa4ac04eeb"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "8999368fbbc8ff185bbc0481e426b45d95d8ee87",
         "sha256": "394f19df7b183468b243b0571c53bc792bf3ab10e218cbec498a8cf21c931163"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4a2aad55c63e45416c073aaff28513e4215b356a647423edd540cfa4ac04eeb"
     }
   }
