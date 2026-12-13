@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Distinct positive entries force n ≥ 6. Aggregate gcd one allows a nontrivial gcd of two entries, as in (2,4,5).",
+      "clause": "proper-types",
+      "conclusion": "Every proper Gale–Robinson type enters the positive-basis question.",
+      "definitions": "GRType is an ordered triple of natural numbers. order is their sum and proper is positivity, aggregate gcd one and pairwise distinctness.",
+      "dependencies": "Natural-number addition, order, equality and Nat.gcd.",
+      "hypotheses": "The three positivity inequalities exclude zeros, and the three inequalities of entries exclude every repetition. The nested gcd tests the aggregate gcd.",
+      "nonvacuity": "The triples (1,2,3) and (1,2,4) are proper and give even and odd orders, respectively.",
+      "quantifiers": "The target universally quantifies the triple t and takes proper t as its premise. No ordering condition is imposed on the entries.",
+      "scope_and_credit": "Beluhov defines primitivity on p. 23 and proper types on p. 24. The zero-coefficient reduction discussed for Conjectures 1 and 2 is outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 3 indices 0, 1 and 2 correspond in order to α₁, α₂ and α₃. Fin n uses the source indexing of the x variables.",
+      "clause": "formal-coefficient-field",
+      "conclusion": "The field used by the span, kernel and basis is ℚ(α₁,α₂,α₃). The ambient x-variable set runs from 0 through n−1.",
+      "definitions": "Parameters is the polynomial ring in three variables over ℚ. K is its fraction field, and parameter j includes its j-th variable into K.",
+      "dependencies": "MvPolynomial.X, FractionRing and the canonical algebraMap into the fraction field.",
+      "hypotheses": "The parameters remain indeterminates, as stipulated in the bilingual assumptions. There are no hypotheses on particular scalar values.",
+      "nonvacuity": "The three polynomial generators exist as algebraically independent variables. Rational coefficients in fractions may be cleared to recover the fraction field of ℤ[α].",
+      "quantifiers": "For each proper triple, the order is determined, and three independent parameter indeterminates are used over the same formal field.",
+      "scope_and_credit": "Section 2, p. 5 defines the formal coefficient field as the fractions of ℤ[α]. Section 10 uses three formal coefficients for Gale–Robinson types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The out-of-range branch of x is unreachable at these indices. A singleton may equal its complementary sum, which correctly gives a square.",
+      "clause": "gale-robinson-quadratic",
+      "conclusion": "The polynomial Qₜ is the numerator of the forward shift in the paper’s recurrence.",
+      "definitions": "x returns the indexed variable in range. quadratic builds α₁xₙ₁xₙ₂₊ₙ₃, α₂xₙ₂xₙ₃₊ₙ₁ and α₃xₙ₃xₙ₁₊ₙ₂ in the ambient polynomial ring.",
+      "dependencies": "MvPolynomial.X and MvPolynomial.C, together with the formal parameter inclusion.",
+      "hypotheses": "Positivity of all three entries supplies the lower bound on the indices and bounds each singleton and pair sum strictly below n.",
+      "nonvacuity": "For t=(1,2,3), Qₜ has terms in x₁x₅, x₂x₄ and x₃² with distinct formal coefficients.",
+      "quantifiers": "For each proper t the expression contains the three terms with their specified parameters and complementary indices.",
+      "scope_and_credit": "The quadratic comes from the §10 recurrence on p. 23. The seed-variable indices follow §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even n uses only total degree and index weight. For n odd, n/2 equals (n−1)/2, and (n+1)/2 counts the even indices starting at zero.",
+      "clause": "gauge-constrained-span",
+      "conclusion": "The span is exactly the source subspace Υ⊠. The total-degree condition implies the exponent bound, so every source monomial is represented.",
+      "definitions": "Exp bounds each exponent by n. admissible checks total degree n and index weight n(n−1)/2, plus the even-index and odd-index sums for odd n. upsilon spans the corresponding monomials with coefficient 1.",
+      "dependencies": "Finite sums, Nat arithmetic, Finsupp.equivFunOnFinite, MvPolynomial.monomial and Submodule.span.",
+      "hypotheses": "The weights come from the integer spanning sequences of the gauge space E in §2 as applied in §10. Section 5 imposes equality of the weights with those of the all-ones exponent tuple.",
+      "nonvacuity": "The all-ones exponent tuple satisfies all the weight equations, including both odd-order parity conditions.",
+      "quantifiers": "Take the K-span of all admissible exponent tuples with one coordinate for every seed variable. For odd n, each tuple must meet both parity equations.",
+      "scope_and_credit": "This derives the weight conditions from §2 p. 5 and §5 pp. 10–11 with the parity-dependent space specified for proper types in §10 p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=n−1 the shift uses Qₜ. At all earlier indices it uses an in-range variable. No division or parameter specialization is used.",
+      "clause": "homogenized-map-and-restricted-kernel",
+      "conclusion": "The ambient-kernel intersection consists exactly of the zeroes of φₜ on Υ⊠, giving Ωₜ⊠.",
+      "definitions": "substitution takes xᵢ to x₀xᵢ₊₁ up to i=n−2 and takes xₙ₋₁ to Qₜ. phi subtracts the resulting algebra evaluation from multiplication by x₀^(n−2)Qₜ. omega intersects its kernel with upsilon.",
+      "dependencies": "LinearMap.mulLeft, MvPolynomial.aeval, LinearMap.ker and submodule intersection.",
+      "hypotheses": "On proper types n≥6, so x₀ exists, n−2 is the intended exponent, and all preceding shift indices lie in range.",
+      "nonvacuity": "For Π=∏ᵢxᵢ, both terms in φₜ(Π) are x₀^(n−1)Qₜ∏ᵢ₌₁ⁿ⁻¹xᵢ. The gauge weights hold, and Π is a nonzero monomial.",
+      "quantifiers": "For each proper type the formula applies to every Φ in the gauge-constrained subspace.",
+      "scope_and_credit": "Section 5 pp. 10–11 supplies the map and restricted kernel. Section 10 p. 24 prescribes this construction for the Gale–Robinson recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index cardinal is existential. An index type Fin 0 can be a basis only in the zero space, and Ωₜ⊠ contains Π for each proper t.",
+      "clause": "basis-quantifiers",
+      "conclusion": "The entire restricted kernel is required to have a positive integral polynomial basis, as in Conjecture 4(b).",
+      "definitions": "Module.Basis imposes linear independence and spanning over K. The basis lives in omega t and its vectors are coerced to the ambient polynomial ring for the equality.",
+      "dependencies": "Module.Basis, the restricted kernel, the integral coefficient inclusion and the positivity predicate.",
+      "hypotheses": "The sole outer premise is proper t. The dimension statement of Conjecture 3 does not supply an assumption for this basis clause.",
+      "nonvacuity": "Υ⊠ is a span of finitely many monomials, so Ωₜ⊠ is finite-dimensional and Fin m can index any basis. The substantive requirement is positivity for every chosen basis vector.",
+      "quantifiers": "For every proper t there exist m and a K-basis of Ωₜ⊠ indexed by Fin m. Each basis element has its own positive integral polynomial representative.",
+      "scope_and_credit": "Beluhov’s “In the setting of Conjecture 3” carries over the proper-type and restricted-kernel setting. The dimension formula, reversal symmetry in 4(a) and the proposed unit-coefficient strengthening on p. 25 are distinct claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are permitted. The zero polynomial passes the support predicate and cannot represent a basis vector because embed sends it to zero.",
+      "clause": "joint-coefficient-positivity",
+      "conclusion": "Every occurring joint monomial has strictly positive coefficient. The equality in wishpool_target_prop places that representative at the corresponding basis vector in K[x].",
+      "definitions": "A polynomial in x over ℤ[α] is the joint integer polynomial ring. embed extends the coefficient inclusion ℤ → ℚ → ℚ(α) through the corresponding polynomial maps. At the pinned Mathlib revision MvPolynomial is AddMonoidAlgebra on the exponent finsupp, and its coeff field returns the coefficient finsupp. Successive evaluation at dx and dα gives the joint integer coefficient.",
+      "dependencies": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Algebra/MonoidAlgebra/Defs.lean lines 64–69 and Algebra/MvPolynomial/Basic.lean lines 78–81. The Finsupp FunLike instance evaluates the coefficient field at the exponent. Int.castRingHom, MvPolynomial.map and the fraction-field algebraMap provide the coefficient inclusion.",
+      "hypotheses": "For each pair of exponents the premise c ≠ 0 selects the monomials that actually occur. Coefficient signs are taken in ℤ.",
+      "nonvacuity": "Π has joint coefficient 1 at its single exponent pair. A polynomial with any negative joint coefficient fails the positivity predicate.",
+      "quantifiers": "For each integral polynomial representative, quantify over all exponent vectors dx for seed variables and dα for formal parameters.",
+      "scope_and_credit": "This is the positive-coefficient condition in Beluhov’s §10 Conjecture 4(b) over ℤ[α,x]. Carroll and Speyer’s result concerns master-sequence numerators and motivates the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3a635e6091861d9eb961fec808ec1591fbfcd89097df12e8ba28cea0787b770",
+  "repository": "lean4human/L4H-20261210-061753-1B47-beluhov-2026-conjecture-4b-positive-kernel-basis",
+  "reviewer_operation": "site-review-6Zr7eyjBJAIlPMlREQYUdcfDQykjQb0lamMwIv2XFmE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 10 pp. 23–24 supplies the recurrence and proper-type domain. Its paragraph immediately before Conjecture 3 imports the parity-dependent E and restricted-kernel construction from §§2 and 5. On p. 5 the integer basis weights are 1 and i for even n, or i and both parity indicators for odd n. Section 5 pp. 10–11 equates each monomial’s weights to those of Π, and defines Ω⊠ as the kernel on that span. Applying the same construction to the three-term recurrence gives exactly the two terms of phi and the stated restricted kernel. The wording “In the setting of Conjecture 3” identifies those objects and types for 4(b), whose separate assertion is the existence of a basis over the formal fraction field consisting entirely of positive-coefficient polynomials over ℤ[α,x]. The finite-dimensional span makes a Fin-indexed basis exhaustive, and the two coefficient lookups test the full joint support. The first two paragraphs on p. 25 distinguish prior numerator positivity, finite-order evidence and a proposed strengthening, and the last paragraph before Acknowledgements leaves the general result open. The two portal translations retain these mathematical choices. The arXiv number-theory classification is compatible with the portal’s number theory and combinatorics tags, research-paper source and conjecture form.",
+  "source_digest": "394f19df7b183468b243b0571c53bc792bf3ab10e218cbec498a8cf21c931163",
+  "target_id": "proposition"
+}
