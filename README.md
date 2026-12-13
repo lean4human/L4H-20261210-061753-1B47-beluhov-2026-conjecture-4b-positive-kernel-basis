@@ -39,7 +39,7 @@ Location: arXiv:2602.24239v2, §10, Conjecture 4(b), printed and PDF p. 24.
 
 Beluhov reports bases with coefficients in $\{1,2\}$ for all proper types of orders $3\le n\le 9$ on p. 25. The same page cites Carroll and Speyer (reference [3]) for positivity of the numerators of Gale–Robinson master sequence terms, a motivation for the conjecture.
 
-Previous manuscript commit: `7eb3b32470ab4f086bc2bd2dcf76a28033344d21`
+Previous manuscript commit: `a1bfeac2393b40a7e06a25bbac2cf2c7ac0e44c6`
 
 ## 中文题面
 
